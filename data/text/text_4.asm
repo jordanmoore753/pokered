@@ -18,8 +18,75 @@ _PlayerBlackedOutText::
 	prompt
 
 _RepelWoreOffText::
+	text_asm
+	ld hl, RepelWoreOffPromptText
+	call PrintText
+	
+	; REPEL, SUPER, MAX
+	ld b, REPEL
+	predef GetQuantityOfItemInBag
+	ld a, b
+	and a
+	ld d, REPEL
+	ld e, 100
+	jr nz, .askUseAnother
+
+	; SUPER
+	ld b, SUPER_REPEL
+	predef GetQuantityOfItemInBag
+	ld a, b
+	and a
+	ld d, SUPER_REPEL
+	ld e, 200
+	jr nz, .askUseAnother
+	
+	; MAX
+	ld b, MAX_REPEL
+	predef GetQuantityOfItemInBag
+	ld a, b
+	and a
+	ld d, MAX_REPEL
+	ld e, 250
+	jr nz, .askUseAnother
+
+	; None in bag
+	jr .done
+
+.askUseAnother
+	push de
+	ld hl, UseAnotherRepelText
+	call PrintText
+	call YesNoChoice
+	pop de
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .done
+
+	; Set step count
+	ld a, e
+	ld [wRepelRemainingSteps], a
+
+	; Remove 1 of Repel type
+	ld a, d
+	ldh [hItemToRemoveID], a
+	farcall RemoveItemByID
+
+	; Play Repel SFX
+	ld a, SFX_LEVEL_UP
+	call PlaySound
+
+.done
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	jp CloseTextDisplay
+
+RepelWoreOffPromptText::
 	text "REPEL's effect"
 	line "wore off."
+	prompt
+
+UseAnotherRepelText::
+	text "Use another?"
 	done
 
 _PokemartBuyingGreetingText::
