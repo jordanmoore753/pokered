@@ -45,8 +45,6 @@ _RepelWoreOffText::
 	ld d, MAX_REPEL_NUMBER_STEPS
 	ld e, 250
 	jr nz, .askUseAnother
-
-	; None in bag
 	jr .done
 .askUseAnother
 	push de
