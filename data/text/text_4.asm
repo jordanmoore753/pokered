@@ -22,7 +22,6 @@ _RepelWoreOffText::
 	ld hl, RepelWoreOffPromptText
 	call PrintText
 	
-	; REPEL, SUPER, MAX
 	ld b, REPEL
 	predef GetQuantityOfItemInBag
 	ld a, b
@@ -31,7 +30,6 @@ _RepelWoreOffText::
 	ld e, 100
 	jr nz, .askUseAnother
 
-	; SUPER
 	ld b, SUPER_REPEL
 	predef GetQuantityOfItemInBag
 	ld a, b
@@ -40,7 +38,6 @@ _RepelWoreOffText::
 	ld e, 200
 	jr nz, .askUseAnother
 	
-	; MAX
 	ld b, MAX_REPEL
 	predef GetQuantityOfItemInBag
 	ld a, b
@@ -51,7 +48,6 @@ _RepelWoreOffText::
 
 	; None in bag
 	jr .done
-
 .askUseAnother
 	push de
 	ld hl, UseAnotherRepelText
@@ -62,17 +58,14 @@ _RepelWoreOffText::
 	and a
 	jr nz, .done
 
-	; Set step count
 	ld a, e
 	ld [wRepelRemainingSteps], a
 
-	; Remove 1 of Repel type
 	ld a, d
 	ldh [hItemToRemoveID], a
 	farcall RemoveItemByID
-
-	; Play Repel SFX
-	ld a, SFX_LEVEL_UP
+	
+	ld a, SFX_HEAL_AILMENT
 	call PlaySound
 
 .done
