@@ -27,14 +27,14 @@ _RepelWoreOffText::
 	ld a, b
 	and a
 	ld d, REPEL
-	ld e, 100
+	ld e, REPEL_NUMBER_STEPS
 	jr nz, .askUseAnother
 
 	ld b, SUPER_REPEL
 	predef GetQuantityOfItemInBag
 	ld a, b
 	and a
-	ld d, SUPER_REPEL
+	ld d, SUPER_REPEL_NUMBER_STEPS
 	ld e, 200
 	jr nz, .askUseAnother
 	
@@ -42,7 +42,7 @@ _RepelWoreOffText::
 	predef GetQuantityOfItemInBag
 	ld a, b
 	and a
-	ld d, MAX_REPEL
+	ld d, MAX_REPEL_NUMBER_STEPS
 	ld e, 250
 	jr nz, .askUseAnother
 
