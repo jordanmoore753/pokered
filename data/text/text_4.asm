@@ -67,8 +67,6 @@ _RepelWoreOffText::
 	call PlaySound
 
 .done
-	ld a, 1
-	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	jp CloseTextDisplay
 
 RepelWoreOffPromptText::
