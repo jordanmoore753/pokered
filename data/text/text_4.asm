@@ -21,7 +21,6 @@ _RepelWoreOffText::
 	text_asm
 	ld hl, RepelWoreOffPromptText
 	call PrintText
-	
 	ld b, REPEL
 	predef GetQuantityOfItemInBag
 	ld a, b
@@ -29,7 +28,6 @@ _RepelWoreOffText::
 	ld d, REPEL
 	ld e, REPEL_NUMBER_STEPS
 	jr nz, .askUseAnother
-
 	ld b, SUPER_REPEL
 	predef GetQuantityOfItemInBag
 	ld a, b
@@ -37,7 +35,6 @@ _RepelWoreOffText::
 	ld d, SUPER_REPEL
 	ld e, SUPER_REPEL_NUMBER_STEPS
 	jr nz, .askUseAnother
-	
 	ld b, MAX_REPEL
 	predef GetQuantityOfItemInBag
 	ld a, b
@@ -55,17 +52,13 @@ _RepelWoreOffText::
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .done
-
 	ld a, e
 	ld [wRepelRemainingSteps], a
-
 	ld a, d
 	ldh [hItemToRemoveID], a
 	farcall RemoveItemByID
-	
 	ld a, SFX_HEAL_AILMENT
 	call PlaySound
-
 .done
 	jp CloseTextDisplay
 
