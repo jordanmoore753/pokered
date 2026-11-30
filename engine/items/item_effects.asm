@@ -1530,7 +1530,7 @@ ItemUseEscapeRope:
 INCLUDE "data/tilesets/escape_rope_tilesets.asm"
 
 ItemUseRepel:
-	ld b, 100
+	ld b, REPEL_NUMBER_STEPS
 
 ItemUseRepelCommon:
 	ld a, [wIsInBattle]
@@ -1620,11 +1620,11 @@ ItemUseGuardSpec:
 	jp PrintItemUseTextAndRemoveItem
 
 ItemUseSuperRepel:
-	ld b, 200
+	ld b, SUPER_REPEL_NUMBER_STEPS
 	jp ItemUseRepelCommon
 
 ItemUseMaxRepel:
-	ld b, 250
+	ld b, MAX_REPEL_NUMBER_STEPS
 	jp ItemUseRepelCommon
 
 ItemUseDireHit:
